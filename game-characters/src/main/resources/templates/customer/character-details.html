@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments :: head(${character.name})}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('customer')}"></nav>
+
+<div class="container pb-5" style="max-width: 640px;">
+    <div class="card hero-card shadow">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <div style="font-size: 4rem;"
+                     th:insert="~{fragments :: classIcon(${character.gameClass.name})}"></div>
+                <h2 th:text="${character.name}">Имя</h2>
+                <span class="badge bg-warning text-dark fs-6" th:text="${character.gameClass.name}">Класс</span>
+                <p class="mt-2 stat-label" th:text="${character.gameClass.description}"></p>
+            </div>
+
+            <!-- Характеристики -->
+            <div class="row text-center mb-4">
+                <div class="col">
+                    <div class="stat-label">Уровень</div>
+                    <div class="fs-3 fw-bold" th:text="${character.level}">1</div>
+                </div>
+                <div class="col">
+                    <div class="stat-label">❤️ Здоровье</div>
+                    <div class="fs-3 fw-bold text-danger" th:text="${character.health}">100</div>
+                </div>
+                <div class="col">
+                    <div class="stat-label">💪 Сила</div>
+                    <div class="fs-3 fw-bold text-info" th:text="${character.strength}">10</div>
+                </div>
+            </div>
+
+            <!-- Умения (связь N:M) -->
+            <h5>Умения</h5>
+            <p th:if="${character.skills.isEmpty()}" class="stat-label">Нет умений</p>
+            <ul class="list-group mb-4">
+                <li class="list-group-item bg-transparent text-light border-secondary"
+                    th:each="s : ${character.skills}">
+                    <strong th:text="${s.name}">Умение</strong>
+                    <span class="stat-label" th:text="' — ' + ${s.description}"></span>
+                </li>
+            </ul>
+
+            <a href="/characters" class="btn btn-outline-light w-100">← Назад к списку</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

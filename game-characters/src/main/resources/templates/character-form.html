@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<!-- Одна форма для создания и редактирования (её используют оба контроллера) -->
+<head th:replace="~{fragments :: head('Персонаж')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar(${admin ? 'admin' : 'create'})}"></nav>
+
+<div class="container pb-5" style="max-width: 640px;">
+    <div class="panel shadow">
+        <h3 class="mb-3" th:text="${character.id == null} ? 'Новый персонаж' : 'Редактирование персонажа'">
+            Персонаж
+        </h3>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <!-- th:object связывает форму с объектом character, th:field — с его полями -->
+        <form th:action="${formAction}" th:object="${character}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label class="form-label">Имя</label>
+                <input type="text" class="form-control" th:field="*{name}" required>
+            </div>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label class="form-label">Уровень (1–100)</label>
+                    <input type="number" class="form-control" th:field="*{level}" required>
+                </div>
+                <div class="col mb-3">
+                    <label class="form-label">Здоровье</label>
+                    <input type="number" class="form-control" th:field="*{health}" required>
+                </div>
+                <div class="col mb-3">
+                    <label class="form-label">Сила</label>
+                    <input type="number" class="form-control" th:field="*{strength}" required>
+                </div>
+            </div>
+
+            <!-- Выбор класса (связь N:1) -->
+            <div class="mb-3">
+                <label class="form-label">Класс</label>
+                <select name="gameClassId" class="form-select" required>
+                    <option value="">— выберите класс —</option>
+                    <option th:each="gc : ${gameClasses}"
+                            th:value="${gc.id}"
+                            th:text="${gc.name}"
+                            th:selected="${character.gameClass != null and character.gameClass.id == gc.id}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Выбор умений (связь N:M) -->
+            <div class="mb-4">
+                <label class="form-label">Умения</label>
+                <div class="form-check" th:each="s : ${skills}">
+                    <input class="form-check-input" type="checkbox" name="skillIds"
+                           th:value="${s.id}" th:id="'skill' + ${s.id}"
+                           th:checked="${character.skills.contains(s)}">
+                    <label class="form-check-label" th:for="'skill' + ${s.id}" th:text="${s.name}"></label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Сохранить</button>
+            <a th:href="${backUrl}" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments :: head('Персонажи')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('customer')}"></nav>
+
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="page-title">Герои королевства</h1>
+        <a href="/characters/new" class="btn btn-warning">+ Создать героя</a>
+    </div>
+
+    <p th:if="${characters.isEmpty()}" class="text-light">Пока нет ни одного персонажа.</p>
+
+    <!-- Карточки персонажей: th:each проходит по списку из контроллера -->
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-4" th:each="c : ${characters}">
+            <div class="card hero-card h-100 shadow">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="hero-icon me-3"
+                              th:insert="~{fragments :: classIcon(${c.gameClass.name})}"></span>
+                        <div>
+                            <h5 class="mb-0" th:text="${c.name}">Имя</h5>
+                            <span class="badge bg-warning text-dark" th:text="${c.gameClass.name}">Класс</span>
+                            <span class="badge bg-secondary" th:text="'Ур. ' + ${c.level}">Ур.</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-label">❤️ Здоровье: <span th:text="${c.health}"></span></div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-danger"
+                             th:style="'width:' + ${c.health > 500 ? 100 : c.health / 5} + '%'"></div>
+                    </div>
+
+                    <div class="stat-label">💪 Сила: <span th:text="${c.strength}"></span></div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-info"
+                             th:style="'width:' + ${c.strength > 100 ? 100 : c.strength} + '%'"></div>
+                    </div>
+
+                    <a th:href="@{/characters/{id}(id=${c.id})}" class="btn btn-outline-warning btn-sm w-100">
+                        Подробнее
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

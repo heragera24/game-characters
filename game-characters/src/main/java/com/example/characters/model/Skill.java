@@ -1,0 +1,76 @@
+package com.example.characters.model;
+
+import jakarta.persistence.*;
+
+import java.util.Objects;
+
+/**
+ * Умение персонажа (Fireball, Heal...).
+ * Связь N:M с GameCharacter описана в классе GameCharacter.
+ */
+@Entity
+@Table(name = "skill")
+public class Skill {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    private String description;
+
+    public Skill() {
+    }
+
+    public Skill(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
+    // ===== Геттеры и сеттеры =====
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    // ===== Стандартные методы Object =====
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Skill)) return false;
+        Skill other = (Skill) o;
+        return id != null && id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Skill{id=" + id + ", name='" + name + "'}";
+    }
+}
